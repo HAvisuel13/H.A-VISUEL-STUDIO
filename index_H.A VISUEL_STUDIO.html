@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.A VISUEL STUDIO | Agence de Communication Visuelle Internationale</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & CONFIGURATION
+           ========================================================================== */
+        :root {
+            --primary: #ff7900;
+            --primary-gradient: linear-gradient(135deg, #ff7900, #ff2e93);
+            --primary-hover: #e06a00;
+            --dark: #0B132B;
+            --dark-light: #1C2541;
+            --light: #ffffff;
+            --bg-gray: #f4f6f9;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --shadow: 0 10px 30px rgba(11, 19, 43, 0.06);
+            --shadow-hover: 0 20px 40px rgba(255, 121, 0, 0.15);
+            --radius: 16px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           2. STYLES DE BASE & MESSAGES
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg-gray); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        
+        .welcome-bar {
+            background: var(--primary-gradient);
+            color: #fff;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* Notification Email client */
+        .email-notif {
+            display: none;
+            background: #e6fffa;
+            border-left: 5px solid #38a169;
+            color: #234e52;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 850px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        .email-notif h4 { display: flex; align-items: center; gap: 10px; color: #276749; margin-bottom: 5px; }
+
+        .bg-backdrop { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; pointer-events: none; }
+        .bg-shape { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.06; }
+        .shape-1 { top: 10%; left: -100px; width: 600px; height: 600px; background: var(--primary-gradient); }
+        .shape-2 { top: 40%; right: -100px; width: 600px; height: 600px; background: #00b4d8; }
+        
+        header {
+            background: rgba(11, 19, 43, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header-logo-block { display: flex; align-items: center; gap: 12px; }
+        .app-logo { width: 45px; height: 45px; object-fit: contain; border-radius: 6px; background: #fff; }
+        .logo-text { color: var(--light); font-size: 20px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+        .logo-text span { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        nav { display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        nav::-webkit-scrollbar { display: none; } /* Cache la scrollbar sur mobile pour faire propre */
+        nav a { color: #a0aec0; text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 30px; transition: var(--transition-smooth); white-space: nowrap; }
+        nav a:hover { color: var(--light); background: rgba(255,255,255,0.05); }
+
+        .hero {
+            background: linear-gradient(rgba(11, 19, 43, 0.85), rgba(11, 19, 43, 0.98)), url('images/publicité.jpg') center/cover fixed;
+            color: var(--light);
+            text-align: center;
+            padding: 130px 20px;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+        .hero-logo-center { width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); border-radius: 12px; background: #fff; padding: 5px; }
+        .hero h1 { font-size: 54px; font-weight: 900; margin-bottom: 5px; }
+        .hero h2 { color: var(--primary); font-size: 18px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .hero .slogan { font-size: 24px; font-style: italic; font-weight: 300; margin-bottom: 30px; }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary-gradient);
+            padding: 16px 40px;
+            color: var(--light);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 25px rgba(255, 46, 147, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 121, 0, 0.5); }
+
+        section { padding: 80px 5% 40px 5%; position: relative; }
+        .section-title { text-align: center; font-size: 32px; margin-bottom: 20px; color: var(--dark); font-weight: 800; text-transform: uppercase; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 5px; background: var(--primary-gradient); margin: 15px auto 0 auto; border-radius: 10px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); font-size: 16px; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* BOUTIQUE DE LOGOS */
+        .grid-shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
+        .shop-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid #edf2f7; display: flex; flex-direction: column; justify-content: space-between; }
+        .shop-img-box { background: #f7fafc; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 50px; color: var(--dark-light); position: relative; border-bottom: 1px solid #edf2f7; }
+        .shop-price-tag { position: absolute; bottom: 10px; left: 10px; background: var(--primary); color: white; font-weight: bold; padding: 4px 10px; border-radius: 5px; font-size: 13px; }
+        .shop-info { padding: 20px; text-align: center; }
+        .shop-info h3 { font-size: 16px; margin-bottom: 10px; color: var(--dark); }
+        .btn-buy-logo { background: var(--dark); color: white; width: 100%; padding: 12px; border: none; font-weight: bold; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-buy-logo:hover { background: var(--primary); }
+
+        /* MODAL PAIEMENT LOGO */
+        .modal-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(11,19,43,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-box { background: white; padding: 30px; border-radius: var(--radius); max-width: 450px; width: 90%; text-align: center; box-shadow: var(--shadow-hover); position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 15px; font-size: 20px; cursor: pointer; color: var(--text-muted); }
+
+        /* SOLUTIONS / SERVICES GRID */
+        .grid-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .service-card { background: var(--light); padding: 30px 25px; border-radius: var(--radius); box-shadow: var(--shadow); transition: var(--transition-smooth); display: flex; flex-direction: column; justify-content: space-between; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .service-card i { font-size: 32px; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; }
+        .service-card h3 { color: var(--dark); font-size: 20px; margin-bottom: 10px; font-weight: 700; }
+        .service-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; flex-grow: 1; }
+        .badge-price { align-self: flex-start; font-weight: 700; color: var(--light); background: var(--dark); padding: 6px 16px; border-radius: 30px; font-size: 12px; }
+
+        /* CATALOGUE & ADMIN */
+        .catalogue-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 35px; }
+        .filter-btn { background: #fff; border: 2px solid #edf2f7; padding: 10px 24px; font-weight: 700; border-radius: 30px; cursor: pointer; color: var(--text-main); transition: var(--transition-smooth); }
+        .filter-btn.active, .filter-btn:hover { background: var(--dark); border-color: var(--dark); color: #fff; }
+        
+        .grid-catalogue { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .catalogue-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition-smooth); position: relative; border: 1px solid #edf2f7; }
+        .catalogue-img-box { width: 100%; height: 280px; background: #f8fafc; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; }
+        .catalogue-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .catalogue-tag { position: absolute; top: 15px; right: 15px; background: rgba(11, 19, 43, 0.85); backdrop-filter: blur(5px); color: #fff; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; text-transform: uppercase; }
+        .catalogue-info { padding: 20px; border-top: 1px solid #f1f5f9; }
+
+        .admin-trigger-wrapper { text-align: center; margin-top: 40px; }
+        .btn-admin-toggle { background: transparent; border: 1px dashed var(--text-muted); color: var(--text-muted); padding: 8px 16px; font-size: 12px; border-radius: 20px; cursor: pointer; }
+
+        .uploader-box { background: #fff; border: 3px dashed var(--primary); padding: 35px; border-radius: var(--radius); text-align: center; margin-top: 30px; display: none; }
+        .uploader-icon { font-size: 45px; color: var(--primary); margin-bottom: 15px; }
+        .admin-flex-sections { display: flex; flex-direction: column; gap: 30px; margin-top: 20px; }
+        .admin-sub-panel { background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: left; }
+        .admin-sub-panel h4 { font-size: 15px; margin-bottom: 12px; color: var(--dark); font-weight: 700; text-transform: uppercase; border-bottom: 1px dashed #cbd5e0; padding-bottom: 5px; }
+        
+        .uploader-inputs { display: flex; flex-direction: column; gap: 15px; margin-top: 10px; }
+        .uploader-inputs div { display: flex; flex-direction: column; gap: 5px; }
+        .uploader-inputs input, .uploader-inputs select { padding: 12px; font-size: 14px; border-radius: 8px; border: 1px solid #cbd5e0; background: #fff; width: 100%; }
+        .btn-upload { background: var(--dark); color: #fff; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: var(--transition-smooth); }
+        .btn-upload:hover { background: var(--primary); }
+
+        /* TABLES */
+        .pricing-container, .history-table-container { background: #fff; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; margin-top: 15px; }
+        .pricing-table, .history-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 700px; }
+        .pricing-table th, .pricing-table td, .history-table th, .history-table td { padding: 15px 18px; border-bottom: 1px solid #edf2f7; font-size: 14px; }
+        .pricing-table th, .history-table th { background-color: var(--dark); color: #fff; font-weight: 700; text-transform: uppercase; font-size: 12px; }
+        .pricing-table td .price-text { font-weight: 800; color: var(--primary); font-size: 15px; }
+        
+        .status-pill { display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; transition: var(--transition-smooth); }
+        .status-pending { background: #fff5f5; color: #e53e3e; border: 1px solid #feb2b2; }
+        .status-success { background: #f0fff4; color: #38a169; border: 1px solid #9ae6b4; }
+
+        /* FORMULAIRE & PASSERELLE */
+        .form-wrapper { background: var(--light); padding: 50px 40px; border-radius: var(--radius); max-width: 850px; margin: auto; box-shadow: var(--shadow); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-full-width { grid-column: span 2; }
+        .form-section-title { font-size: 16px; font-weight: 700; color: var(--dark); margin: 30px 0 15px 0; text-transform: uppercase; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #edf2f7; padding-bottom: 8px; }
+        .form-section-title i { color: var(--primary); }
+        
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--dark-light); }
+        input, select, textarea { width: 100%; padding: 14px 18px; border: 2px solid #edf2f7; border-radius: 12px; background-color: #f7fafc; font-size: 15px; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background-color: #fff; }
+
+        .live-invoice-box { background: #f8fafc; border-left: 4px solid #ff7900; padding: 25px; margin-top: 25px; border-radius: 12px; display: none; }
+        .live-invoice-box p { font-size: 15px; margin-bottom: 8px; font-weight: 600; display: flex; justify-content: space-between; }
+
+        .payment-tabs { display: flex; gap: 10px; margin: 20px 0; }
+        .tab-btn { flex: 1; padding: 15px; border: 2px solid #edf2f7; background: #f7fafc; font-weight: 700; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .tab-btn.active { border-color: var(--primary); background: #fffbf5; color: var(--primary); }
+        .tab-content { display: none; background: #f8fafc; padding: 25px; border-radius: 12px; border: 1px solid #edf2f7; margin-top: 15px; text-align: center; }
+        .tab-content.active { display: block; }
+        .ussd-box { background: var(--dark); color: #fff; padding: 15px; border-radius: 10px; font-family: monospace; font-size: 18px; font-weight: bold; margin: 15px 0; text-align: center; word-break: break-all; }
+        .ussd-box span { color: #25D366; }
+        
+        .thank-you-banner { background: #fff; padding: 40px 5%; text-align: center; border-top: 1px solid #edf2f7; border-bottom: 1px solid #edf2f7; margin-top: 60px; }
+        footer { background: var(--dark); color: #a0aec0; text-align: center; padding: 40px 20px; font-size: 14px; }
+        .whatsapp-trigger { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; z-index: 999; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+        /* CHATBOT */
+        .ai-assistant-wrapper { position: fixed; bottom: 30px; left: 30px; z-index: 999; }
+        .ai-trigger-btn { background: var(--dark); border: 2px solid var(--primary); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; cursor: pointer; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .ai-chat-window { position: absolute; bottom: 80px; left: 0; width: 320px; height: 450px; background: #fff; border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); display: none; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
+        .ai-chat-window.active { display: flex; }
+        .ai-chat-header { background: var(--dark); color: #fff; padding: 15px; display: flex; align-items: center; gap: 10px; }
+        .ai-chat-header img { width: 30px; height: 30px; background: #fff; border-radius: 4px; }
+        .ai-chat-body { flex-grow: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8fafc; }
+        .chat-msg { max-width: 85%; padding: 10px 14px; font-size: 13px; border-radius: 12px; }
+        .chat-msg.bot { background: #fff; align-self: flex-start; border: 1px solid #edf2f7; }
+        .chat-msg.user { background: var(--primary-gradient); color: #fff; align-self: flex-end; }
+        .ai-chat-input-area { display: flex; padding: 10px; background: #fff; border-top: 1px solid #edf2f7; gap: 8px; }
+        .ai-chat-input-area input { flex-grow: 1; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 20px; font-size: 13px; }
+        .ai-chat-input-area button { background: var(--primary-gradient); color: #fff; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; }
+
+        /* ==========================================================================
+           3. RESPONSIVE DESIGN (IPHONE, ANDROID & TABLETTES)
+           ========================================================================== */
+        @media(max-width: 992px) {
+            .hero h1 { font-size: 42px; }
+            .hero .slogan { font-size: 20px; }
+        }
+
+        @media(max-width: 768px) { 
+            header { padding: 15px 4%; flex-direction: column; gap: 12px; text-align: center; }
+            nav { width: 100%; justify-content: flex-start; padding-bottom: 5px; }
+            .hero { padding: 100px 15px 60px 15px; }
+            .hero h1 { font-size: 32px; }
+            .hero h2 { font-size: 15px; }
+            .section-title { font-size: 26px; }
+            .form-wrapper { padding: 30px 20px; }
+            .form-grid { grid-template-columns: 1fr; } 
+            .form-full-width { grid-column: span 1; } 
+            .payment-tabs { flex-direction: column; } 
+            .ai-chat-window { position: fixed; bottom: 100px; left: 5%; width: 90%; height: 65vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-bar">
+        ✨ Bienvenue chez H.A VISUEL STUDIO ! Votre agence créative internationale de confiance. Découvrez nos services haut de gamme ! ✨
+    </div>
+
+    <div class="email-notif" id="emailNotification">
+        <h4><i class="fa-solid fa-envelope-open-text"></i> Notification Système Mail Automatique</h4>
+        <p><strong>De :</strong> contact@havisuelstudio.com</p>
+        <p><strong>À :</strong> <span id="notifClientEmail">client@whatsapp.com</span></p>
+        <p style="margin-top: 10px; font-style: italic; background: #fff; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e0;">
+            "Cher(e) <span id="notifClientName">Client</span>, toute l'équipe de <strong>H.A VISUEL STUDIO</strong> vous remercie chaleureusement de nous avoir contacté. Votre projet a été enregistré avec succès. **Nous venons également de vous rediriger sur WhatsApp pour finaliser instantanément la commande.**"
+        </p>
+    </div>
+
+    <header>
+        <div class="header-logo-block">
+            <img src="Black White Bold Simple Initials Name Logo_20251220_201402_0000.png" alt="Logo" class="app-logo brand-logo-target">
+            <div class="logo-text">H.A <span>VISUEL STUDIO</span></div>
+        </div>
+        <nav>
+            <a href="#solutions">Solutions</a>
+            <a href="#boutique">Boutique Logos</a>
+            <a href="#catalogue">Catalogue</a>
+            <a href="#tarifs">Tarifs</a>
+            <a href="#commande">Commande</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="Black White Bold Simple Initials Name Logo_20251220_201402_0000.png" alt="Logo H.A" class="hero-logo-center brand-logo-target">
+        <h1>H.A VISUEL STUDIO</h1>
+        <h2>Branding National & International</h2>
+        <p class="slogan">« La créativité au service de votre succès »</p>
+        <a href="#commande" class="btn-primary">Lancer un projet</a>
+    </section>
+
+    <section id="solutions">
+        <h2 class="section-title">Nos Solutions</h2>
+        <div class="grid-services">
+            <div class="service-card">
+                <div><i class="fa-solid fa-rectangle-ad"></i><h3>Affiches Publicitaires</h3><p>Conception haut niveau pour vos concerts, tournois ou festivals.</p></div>
+                <div class="badge-price">À partir de 3 000 F</div>
+            </div>
+            <div class="service-card">
+                <div><i class="fa-solid fa-video"></i><h3>Production Clip Vidéo</h3><p>Scénarisation et réalisation de clips haut de gamme.</p></div>
+                <div class="badge-price">À partir de 50 000 F</div>
+            </div>
+            <div class="service-card">
+                <div><i class="fa-solid fa-camera-retro"></i><h3>Couverture Médiatique</h3><p>Immortalisation vidéo et photo de tous vos événements.</p></div>
+                <div class="badge-price">À partir de 20 000 F</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="boutique" style="background: #f8fafc; border-top: 1px solid #edf2f7;">
+        <h2 class="section-title">Boutique de Logos</h2>
+        <p class="section-subtitle">Achetez et téléchargez instantanément nos concepts de logos exclusifs et prêts à l'emploi.</p>
+        <div class="grid-shop">
+            <div class="shop-card">
+                <div class="shop-img-box"><i class="fa-solid fa-crown"></i><div class="shop-price-tag">10 000 F</div></div>
+                <div class="shop-info"><h3>Modèle Logo : Gold Crown Elite</h3><p>Idéal pour marques de luxe ou entreprises premium.</p></div>
+                <button class="btn-buy-logo" onclick="openLogoPurchase('Gold Crown Elite', 10000)"><i class="fa-solid fa-basket-shopping"></i> Acheter & Télécharger</button>
+            </div>
+            <div class="shop-card">
+                <div class="shop-img-box"><i class="fa-solid fa-bolt"></i><div class="shop-price-tag">10 000 F</div></div>
+                <div class="shop-info"><h3>Modèle Logo : Cyber Bolt Pro</h3><p>Parfait pour l'événementiel ou agences technologiques.</p></div>
+                <button class="btn-buy-logo" onclick="openLogoPurchase('Cyber Bolt Pro', 10000)"><i class="fa-solid fa-basket-shopping"></i> Acheter & Télécharger</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="logoModal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeLogoModal()">&times;</span>
+            <h3 style="color: var(--dark); margin-bottom: 10px;"><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Passerelle Téléchargement</h3>
+            <p>Achat du modèle : <strong id="modalLogoName">Logo</strong></p>
+            <p style="font-size: 20px; font-weight: 800; color: var(--primary); margin: 15px 0;" id="modalLogoPrice">10 000 FCFA</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Payez via le code marchand Orange Money ci-dessous pour débloquer votre téléchargement HD source immédiat :</p>
+            <div class="ussd-box" style="background: #0f172a;">*144*2*1*77967567*10000#</div>
+            <button class="btn-primary" style="width: 100%; font-size: 13px;" onclick="simulateLogoDownload()">Simuler la validation du paiement & Télécharger</button>
+        </div>
+    </div>
+
+    <section id="catalogue">
+        <h2 class="section-title">Catalogue H.A Visuel</h2>
+        <div class="catalogue-filters">
+            <button class="filter-btn active" onclick="filterCatalogue('all', this)">Tout</button>
+            <button class="filter-btn" onclick="filterCatalogue('logo', this)">Logos</button>
+            <button class="filter-btn" onclick="filterCatalogue('affiche', this)">Affiches</button>
+        </div>
+        <div class="grid-catalogue" id="catalogueGrid">
+            <div class="catalogue-card" data-category="affiche">
+                <div class="catalogue-img-box"><img src="https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?auto=format&fit=crop&w=600&q=80" alt="Affiche"><span class="catalogue-tag">Affiche</span></div>
+                <div class="catalogue-info"><h3>Grand Concert Événementiel</h3></div>
+            </div>
+        </div>
+
+        <div class="admin-trigger-wrapper">
+            <button class="btn-admin-toggle" onclick="unlockAdminPanel()"><i class="fa-solid fa-lock"></i> Espace Créateur (H.A)</button>
+        </div>
+
+        <div class="uploader-box" id="adminUploaderBox">
+            <i class="fa-solid fa-sliders uploader-icon"></i>
+            <h3>Panneau d'Administration H.A</h3>
+            
+            <div class="admin-flex-sections">
+                <div class="admin-sub-panel">
+                    <h4>📸 Ajouter une réalisation au Catalogue</h4>
+                    <div class="uploader-inputs">
+                        <div>
+                            <label>Fichier Image *</label>
+                            <input type="file" id="newCatalogueItemFile" accept="image/*" required>
+                        </div>
+                        <div>
+                            <label>Titre de l'œuvre *</label>
+                            <input type="text" id="newCatalogueItemTitle" placeholder="Ex: Logo Royal Luxury">
+                        </div>
+                        <div>
+                            <label>Catégorie de l'œuvre *</label>
+                            <select id="newCatalogueItemCategory">
+                                <option value="affiche">Affiche</option>
+                                <option value="logo">Logo</option>
+                            </select>
+                        </div>
+                        <button class="btn-upload" onclick="addNewItemToCatalogue()"><i class="fa-solid fa-plus"></i> Insérer au catalogue</button>
+                    </div>
+                </div>
+
+                <div class="admin-sub-panel">
+                    <h4>📊 Historique & Suivi des Paiements Clients</h4>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Cliquez sur le badge rouge d'un client pour changer son état s'il a effectué son virement.</p>
+                    <div class="history-table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>WhatsApp</th>
+                                    <th>Service commandé</th>
+                                    <th>Tarif</th>
+                                    <th>État du Règlement (Ajustable)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr>
+                                    <td><strong>Traoré Ahmed</strong></td>
+                                    <td>+226 77 96 75 67</td>
+                                    <td>Logo Professionnel Unique</td>
+                                    <td>10 000 FCFA</td>
+                                    <td><span class="status-pill status-success" onclick="togglePaymentStatus(this)"><i class="fa-solid fa-check"></i> Payé / Validé</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sanou Karim</strong></td>
+                                    <td>+226 65 12 34 88</td>
+                                    <td>Clip Vidéo (1er Choix)</td>
+                                    <td>50 000 FCFA</td>
+                                    <td><span class="status-pill status-pending" onclick="togglePaymentStatus(this)"><i class="fa-solid fa-clock"></i> 🔴 En attente Orange Money</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-sub-panel">
+                    <h4>⚙️ Configurer le Logo du site</h4>
+                    <div class="uploader-inputs">
+                        <input type="file" id="uploadBrandLogo" accept="image/*">
+                        <button class="btn-upload" onclick="handleBrandLogoImport()">Mettre à jour</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarifs">
+        <h2 class="section-title">Grille Tarifaire Officielle</h2>
+        <div class="pricing-container">
+            <table class="pricing-table">
+                <thead><tr><th>Prestation</th><th>Options</th><th>Tarif</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Affiche Publicitaire Standard</strong></td><td>Format Web standard</td><td><span class="price-text">3 000 FCFA</span></td></tr>
+                    <tr><td><strong>Affiche Événementielle Premium</strong></td><td>Haute Définition (300 DPI)</td><td><span class="price-text">5 000 FCFA</span></td></tr>
+                    <tr><td><strong>Logo Professionnel Unique</strong></td><td>Fichiers sources vectoriels éditables</td><td><span class="price-text">10 000 FCFA</span></td></tr>
+                    <tr><td><strong>Clip Vidéo (1er Choix)</strong></td><td>Production scénarisée standard</td><td><span class="price-text">5 000 FCFA</span></td></tr>
+                    <tr><td><strong>Clip Vidéo (2e Choix)</strong></td><td>Production Cinématographique 4K</td><td><span class="price-text">100 000 FCFA</span></td></tr>
+                    <tr><td><strong>Couverture Médiatique (1er Choix)</strong></td><td>Équipe complète, Rushes intégraux</td><td><span class="price-text">40 000 FCFA</span></td></tr>
+                    <tr><td><strong>Couverture Médiatique (2e Choix)</strong></td><td>Format condensé court</td><td><span class="price-text">20 000 FCFA</span></td></tr>
+                    <tr><td><strong>Retouche Photo Studio</strong></td><td>Correction de visage, étalonnage de peau</td><td><span class="price-text">2 000 FCFA</span></td></tr>
+                    <tr><td><strong>Photo Événement</strong></td><td>Prises de vues sur le terrain</td><td><span class="price-text">20 000 FCFA</span></td></tr>
+                    <tr><td><strong>Montage Vidéo Pro</strong></td><td>Édition dynamique et effets visuels</td><td><span class="price-text">50 000 FCFA</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="commande">
+        <h2 class="section-title">Espace Commande Intuitif</h2>
+        <div class="form-wrapper">
+            <form id="mainOrderForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-section-title"><i class="fa-solid fa-user"></i> 1. Informations Client</div>
+                <div class="form-grid">
+                    <div>
+                        <label for="c-name">Nom Complet *</label>
+                        <input type="text" id="c-name" required placeholder="Ex: Traoré Ahmed">
+                    </div>
+                    <div>
+                        <label for="c-whatsapp">Votre numéro WhatsApp ou E-mail *</label>
+                        <input type="text" id="c-whatsapp" required placeholder="Ex: +22677967567">
+                    </div>
+                </div>
+
+                <div class="form-section-title"><i class="fa-solid fa-pen-nib"></i> 2. Votre Projet</div>
+                <div class="form-grid">
+                    <div class="form-full-width">
+                        <label for="serviceSelect">Prestation requise *</label>
+                        <select id="serviceSelect" required>
+                            <option value="" disabled selected>Sélectionner le type de projet</option>
+                            <option value="3000">Affiche Publicitaire Standard — 3 000 FCFA</option>
+                            <option value="5000">Affiche Événementielle Premium — 5 000 FCFA</option>
+                            <option value="10000">Logo Professionnel — 10 000 FCFA</option>
+                            <option value="50000">Clip Vidéo (1er Choix) — 50 000 FCFA</option>
+                            <option value="100000">Clip Vidéo (2e Choix) — 100 000 FCFA</option>
+                            <option value="40000">Couverture Médiatique (1er Choix) — 40 000 FCFA</option>
+                            <option value="20000">Couverture Médiatique (2e Choix) — 20 000 FCFA</option>
+                            <option value="2000">Retouche Photo — 2 000 FCFA</option>
+                            <option value="20000">Photo Événement — 20 000 FCFA</option>
+                            <option value="50000">Montage Vidéo Professionnel — 50 000 FCFA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-full-width">
+                        <label for="paymentMethodSelect">Zone ou Mode de Règlement *</label>
+                        <select id="paymentMethodSelect" onchange="updateUssdDisplay()">
+                            <option value="national">Paiement National Direct (Code Marchand)</option>
+                            <option value="frontalier">Paiement Pays Frontaliers (Code OTP International)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-full-width">
+                        <div class="live-invoice-box" id="liveInvoice">
+                            <p style="color: var(--primary); font-size: 18px; font-weight: 800;"><span>Total :</span> <span id="totalPrice">0 F</span></p>
+                            <div class="ussd-box" id="localUssdCode">*144*2*1*77967567*0#</div>
+                            
+                            <div id="otpInputArea" style="display:none; text-align:left; margin-top:15px; background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #edf2f7;">
+                                <label style="color: var(--dark); font-weight:700;"><i class="fa-solid fa-key"></i> Entrez votre Code OTP reçu par SMS *</label>
+                                <input type="text" id="clientOtpCode" placeholder="Ex: 569423" style="border: 2px solid var(--primary);">
+                                <p style="font-size:11px; color: var(--text-muted); margin-top:5px;">Tapez d'abord le code ci-dessus sur votre téléphone pour générer votre clé OTP.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-full-width">
+                        <label for="c-desc">Consignes textuelles et de design *</label>
+                        <textarea id="c-desc" rows="3" required placeholder="Précisez vos textes, couleurs, exigences..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 25px;"><i class="fa-brands fa-whatsapp"></i> Envoyer la commande sur WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="thank-you-banner">
+        <h3>❤️ Merci de votre confiance !</h3>
+        <p>H.A VISUEL STUDIO s'engage à vous fournir une qualité haut de gamme irréprochable. Votre image reste notre priorité absolue.</p>
+    </div>
+
+    <footer>
+        <h3>H.A VISUEL STUDIO</h3>
+        <p>&copy; 2026 Studio de communication visuelle internationale. Tous droits réservés.</p>
+    </footer>
+
+    <div class="ai-assistant-wrapper">
+        <button class="ai-trigger-btn" id="aiTrigger"><i class="fa-solid fa-robot"></i></button>
+        <div class="ai-chat-window" id="aiChatWindow">
+            <div class="ai-chat-header">
+                <img src="Black White Bold Simple Initials Name Logo_20251220_201402_0000.png" alt="AI">
+                <div><h4>Assistant Virtuel</h4><p>En ligne</p></div>
+            </div>
+            <div class="ai-chat-body" id="aiChatBody">
+                <div class="chat-msg bot">Bonjour ! Je suis l'intelligence artificielle de <strong>H.A VISUEL STUDIO</strong>. Posez-moi vos questions.</div>
+            </div>
+            <div class="ai-chat-input-area">
+                <input type="text" id="aiInputField" placeholder="Posez une question...">
+                <button onclick="processFreeUserMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <a class="whatsapp-trigger" href="https://wa.me/22677967567" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceSelect = document.getElementById('serviceSelect');
+            const liveInvoice = document.getElementById('liveInvoice');
+
+            serviceSelect.addEventListener('change', function() {
+                const price = parseInt(this.value, 10);
+                if (!isNaN(price)) {
+                    document.getElementById('totalPrice').textContent = price.toLocaleString() + ' FCFA';
+                    liveInvoice.style.display = 'block';
+                    updateUssdDisplay();
+                }
+            });
+
+            // Toggle Chatbot
+            const aiTrigger = document.getElementById('aiTrigger');
+            const aiChatWindow = document.getElementById('aiChatWindow');
+            aiTrigger.addEventListener('click', () => aiChatWindow.classList.toggle('active'));
+
+            document.getElementById('aiInputField').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    processFreeUserMessage();
+                }
+            });
+        });
+
+        // Met à jour la syntaxe USSD selon le mode de paiement choisi
+        function updateUssdDisplay() {
+            const price = parseInt(document.getElementById('serviceSelect').value, 10);
+            const method = document.getElementById('paymentMethodSelect').value;
+            const localUssdCode = document.getElementById('localUssdCode');
+            const otpInputArea = document.getElementById('otpInputArea');
+
+            if (isNaN(price)) return;
+
+            if (method === 'frontalier') {
+                localUssdCode.innerHTML = `*144*4*6*<span>${price}</span>#`;
+                otpInputArea.style.display = 'block';
+                document.getElementById('clientOtpCode').setAttribute('required', 'true');
+            } else {
+                localUssdCode.innerHTML = `*144*2*1*77967567*<span>${price}</span>#`;
+                otpInputArea.style.display = 'none';
+                document.getElementById('clientOtpCode').removeAttribute('required');
+            }
+        }
+
+        function unlockAdminPanel() {
+            const password = prompt("Entrez le mot de passe H.A :");
+            if (password === "HA2026") {
+                document.getElementById('adminUploaderBox').style.display = 'block';
+                window.scrollTo({ top: document.getElementById('adminUploaderBox').offsetTop - 100, behavior: 'smooth' });
+            } else {
+                alert("Accès refusé.");
+            }
+        }
+
+        // Action unique réservée à l'administrateur pour ajouter une image au catalogue
+        function addNewItemToCatalogue() {
+            const fileInput = document.getElementById('newCatalogueItemFile');
+            const titleInput = document.getElementById('newCatalogueItemTitle');
+            const catSelect = document.getElementById('newCatalogueItemCategory');
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert("Veuillez sélectionner un fichier image valide.");
+                return;
+            }
+            if (titleInput.value.trim() === "") {
+                alert("Veuillez donner un titre à cette œuvre.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const catalogueGrid = document.getElementById('catalogueGrid');
+                const newCard = document.createElement('div');
+                newCard.className = 'catalogue-card';
+                newCard.setAttribute('data-category', catSelect.value);
+                
+                const capitalizeTag = catSelect.value.charAt(0).toUpperCase() + catSelect.value.slice(1);
+
+                newCard.innerHTML = `
+                    <div class="catalogue-img-box">
+                        <img src="${e.target.result}" alt="${titleInput.value}">
+                        <span class="catalogue-tag">${capitalizeTag}</span>
+                    </div>
+                    <div class="catalogue-info">
+                        <h3>${titleInput.value}</h3>
+                    </div>
+                `;
+                
+                // Insère la nouvelle image au début du catalogue
+                catalogueGrid.insertBefore(newCard, catalogueGrid.firstChild);
+                alert(`"${titleInput.value}" a bien été inséré dans votre catalogue.`);
+                
+                // Reset les champs de saisie
+                titleInput.value = "";
+                fileInput.value = "";
+                filterCatalogue('all');
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        function togglePaymentStatus(badge) {
+            if (badge.classList.contains('status-pending')) {
+                badge.classList.remove('status-pending');
+                badge.classList.add('status-success');
+                badge.innerHTML = `<i class="fa-solid fa-check"></i> Payé / Validé`;
+            } else {
+                badge.classList.remove('status-success');
+                badge.classList.add('status-pending');
+                badge.innerHTML = `<i class="fa-solid fa-clock"></i> 🔴 En attente Orange Money`;
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('c-name').value;
+            const contact = document.getElementById('c-whatsapp').value;
+            const selectEl = document.getElementById('serviceSelect');
+            const serviceName = selectEl.options[selectEl.selectedIndex].text.split('—')[0].trim();
+            const priceText = document.getElementById('totalPrice').textContent;
+            const desc = document.getElementById('c-desc').value;
+            const method = document.getElementById('paymentMethodSelect').value;
+            const otpCode = document.getElementById('clientOtpCode').value;
+            
+            // Notification visuelle
+            document.getElementById('notifClientName').textContent = name;
+            document.getElementById('notifClientEmail').textContent = contact.includes('@') ? contact : contact + "@client-wa.com";
+            document.getElementById('emailNotification').style.display = 'block';
+
+            const historyTableBody = document.getElementById('historyTableBody');
+            const newRow = document.createElement('tr');
+            
+            let paymentDetailText = method === 'frontalier' ? `En attente OTP (${otpCode})` : 'En attente Orange Money';
+
+            newRow.innerHTML = `
+                <td><strong>${name}</strong></td>
+                <td>${contact}</td>
+                <td>${serviceName} (${method === 'frontalier' ? 'Frontalier' : 'National'})</td>
+                <td>${priceText}</td>
+                <td><span class="status-pill status-pending" onclick="togglePaymentStatus(this)"><i class="fa-solid fa-clock"></i> 🔴 ${paymentDetailText}</span></td>
+            `;
+            historyTableBody.insertBefore(newRow, historyTableBody.firstChild);
+
+            // LOGIQUE DE FORMATAGE TEXTE POUR WHATSAPP
+            const votreNumero = "22677967567"; 
+            
+            let codeGenere = method === 'frontalier' ? `*144*4*6*${selectEl.value}#` : `*144*2*1*77967567*${selectEl.value}#`;
+            let otpMessageLine = method === 'frontalier' ? `🔑 *Code OTP Client :* ${otpCode}\n` : '';
+
+            const texteWhatsApp = `🚀 *NOUVELLE COMMANDE - H.A VISUEL STUDIO* 🚀\n\n` +
+                                  `👤 *Client :* ${name}\n` +
+                                  `📞 *Contact :* ${contact}\n` +
+                                  `🎨 *Prestation :* ${serviceName}\n` +
+                                  `🌍 *Zone :* ${method === 'frontalier' ? 'Pays Frontalier' : 'National'}\n` +
+                                  `💰 *Montant :* ${priceText}\n` +
+                                  otpMessageLine + `\n` +
+                                  `📝 *Consignes de design :*\n"${desc}"\n\n` +
+                                  `💳 *Syntaxe USSD correspondante :*\n${codeGenere}\n\n` +
+                                  `_Veuillez valider le transfert pour démarrer le traitement immédiat._`;
+
+            const urlWhatsApp = `https://wa.me/${votreNumero}?text=${encodeURIComponent(texteWhatsApp)}`;
+            window.open(urlWhatsApp, '_blank');
+
+            // Reset
+            document.getElementById('mainOrderForm').reset();
+            document.getElementById('liveInvoice').style.display = 'none';
+            document.getElementById('otpInputArea').style.display = 'none';
+        }
+
+        let currentSelectedLogo = "";
+        
+        function openLogoPurchase(logoName, price) {
+            currentSelectedLogo = logoName;
+            document.getElementById('modalLogoName').textContent = logoName;
+            document.getElementById('logoModal').style.display = 'flex';
+        }
+
+        function closeLogoModal() {
+            document.getElementById('logoModal').style.display = 'none';
+        }
+
+        function simulateLogoDownload() {
+            alert(`Paiement de 10 000 F validé pour le modèle "${currentSelectedLogo}". Le téléchargement commence.`);
+            const link = document.createElement('a');
+            link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('Fichier simulé');
+            link.setAttribute('download', `${currentSelectedLogo.replace(/ /g, "_")}_HD_Pack.zip`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            closeLogoModal();
+        }
+
+        function filterCatalogue(cat, btn) {
+            if(btn) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            document.querySelectorAll('.catalogue-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.getAttribute('data-category') === cat) ? 'block' : 'none';
+            });
+        }
+
+        function processFreeUserMessage() {
+            const inputField = document.getElementById('aiInputField');
+            const messageText = inputField.value.trim();
+            if (messageText === "") return;
+
+            const chatBody = document.getElementById('aiChatBody');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg user';
+            userMsg.textContent = messageText;
+            chatBody.appendChild(userMsg);
+            inputField.value = "";
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-msg bot';
+                botMsg.innerHTML = `Merci pour votre message ! Pour toute demande, remplissez l'**Espace Commande** ci-dessous, cela ouvrira directement votre WhatsApp avec le récapitulatif pré-rempli.`;
+                chatBody.appendChild(botMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        }
+
+        function handleBrandLogoImport() {
+            const fileInput = document.getElementById('uploadBrandLogo');
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.querySelectorAll('.brand-logo-target').forEach(img => {
+                        img.src = e.target.result;
+                    });
+                    alert("Le logo a été mis à jour avec succès !");
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                alert("Veuillez sélectionner un fichier image valide.");
+            }
+        }
+    </script>
+</body>
+</html>
